@@ -77,7 +77,7 @@ export const projects = [
   { title: "Robi WiFi", desc: "Robi's WiFi service platform, part of the 66M+ subscriber ecosystem.", link: "https://robiwifi.robi.com.bd/", tags: ["Web", "Backend"] },
   { title: "E-learning Website", desc: "Online learning platform for courses and learners.", link: "https://bugresistance.com/", tags: ["Web"] },
   { title: "আয়ব্যয় — Finance Management", desc: "Personal finance manager to track income and expenses.", link: "https://ayebya.vercel.app/login", tags: ["Next.js", "React", "TypeScript", "Material UI"] },
-  { title: "Office Portal", desc: "Manage attendance, projects, leaves and employee evaluation in one place.", link: "https://managementportal-saimoms-projects.vercel.app/", tags: ["Web app"] },
+  { title: "Office Portal", desc: "Manage attendance, projects, leaves and employee evaluation in one place.", link: "https://office-portal-ten.vercel.app/signin", tags: ["Web app"] },
   { title: "Portfolio", desc: "This very site — responsive, animated and built from scratch.", link: "https://portfolio-saimom.netlify.app/", tags: ["React", "Tailwind CSS"] },
 ];
 
