@@ -16,7 +16,7 @@ export const stats = [
   { value: 5, suffix: "+", label: "Years of experience" },
   { value: 66, suffix: "M+", label: "Subscribers served" },
   { value: 3, suffix: "", label: "Companies" },
-  { value: 6, suffix: "", label: "Featured projects" },
+  { value: 9, suffix: "", label: "Featured projects" },
 ];
 
 export const skills: { title: string; items: string[] }[] = [
@@ -72,13 +72,111 @@ export const experience = [
   },
 ];
 
-export const projects = [
-  { title: "MyRobi", desc: "Telecom self-care platform with auth, OTP, bundles, loyalty points and rewards, serving millions of subscribers.", link: "https://www.robi.com.bd/", tags: ["Node.js", "Microservices", "Redis"] },
-  { title: "Robi WiFi", desc: "Robi's WiFi service platform, part of the 66M+ subscriber ecosystem.", link: "https://robiwifi.robi.com.bd/", tags: ["Web", "Backend"] },
-  { title: "E-learning Website", desc: "Online learning platform for courses and learners.", link: "https://bugresistance.com/", tags: ["Web"] },
-  { title: "আয়ব্যয় — Finance Management", desc: "Personal finance manager to track income and expenses.", link: "https://ayebya.vercel.app/login", tags: ["Next.js", "React", "TypeScript", "Material UI"] },
-  { title: "Office Portal", desc: "Manage attendance, projects, leaves and employee evaluation in one place.", link: "https://office-portal-ten.vercel.app/signin", tags: ["Web app"] },
-  { title: "Portfolio", desc: "This very site — responsive, animated and built from scratch.", link: "https://portfolio-saimom.netlify.app/", tags: ["React", "Tailwind CSS"] },
+export type Project = {
+  title: string;
+  category: "Website" | "Mobile App" | "Personal" | "Internal";
+  desc: string;
+  link?: string;
+  tags: string[];
+  features?: string[];
+};
+
+export const projects: Project[] = [
+  {
+    title: "MyRobi Website",
+    category: "Website",
+    desc: "Telecom self-care website: authentication, OTP, packages and bundles, and the Loyalty Programme. Serves millions of subscribers.",
+    link: "https://www.robi.com.bd/",
+    tags: ["NestJS", "AdonisJS", "PHP", "Redis", "Microservices"],
+  },
+  {
+    title: "MyRobi App",
+    category: "Mobile App",
+    desc: "Robi self-care Android app on the Play Store, backed by NestJS, AdonisJS and PHP microservices.",
+    link: "https://play.google.com/store/apps/details?id=net.omobio.robisc&hl=en",
+    tags: ["NestJS", "AdonisJS", "Android"],
+  },
+  {
+    title: "MyAirtel App",
+    category: "Mobile App",
+    desc: "Airtel self-care Android app backed by NestJS, AdonisJS and PHP (Slim, Laravel) microservices.",
+    link: "https://play.google.com/store/apps/details?id=net.omobio.airtelsc&hl=en",
+    tags: ["NestJS", "AdonisJS", "Laravel", "Android"],
+  },
+  {
+    title: "MyCirkle Website",
+    category: "Website",
+    desc: "Customer-facing platform with microservices for authentication, OTP, and package and bundle management.",
+    link: "https://cirkle.digital/en",
+    tags: ["Microservices", "OTP", "Bundles"],
+  },
+  {
+    title: "Robi WiFi",
+    category: "Website",
+    desc: "Home WiFi service for about 300K users. I owned the technical design and production delivery.",
+    link: "https://robiwifi.robi.com.bd/",
+    tags: ["Backend", "Payments", "Third-party API"],
+    features: [
+      "Slot and location availability through a third-party API",
+      "Order placement and order tracking",
+      "Number-to-WiFi binding, and linking the WiFi device as a child number to a Robi number",
+      "Plan purchase: 1-month, 6-month, 1-year and speed-based plans",
+      "Invoice generation and guest login",
+    ],
+  },
+  {
+    title: "E-learning Website",
+    category: "Website",
+    desc: "Online learning platform for courses and learners.",
+    link: "https://bugresistance.com/",
+    tags: ["Web"],
+  },
+  {
+    title: "আয়ব্যয় — Finance Management",
+    category: "Personal",
+    desc: "Personal finance manager to track income and expenses.",
+    link: "https://ayebya.vercel.app/login",
+    tags: ["Next.js", "React", "TypeScript", "Material UI"],
+  },
+  {
+    title: "Office Portal",
+    category: "Internal",
+    desc: "One workspace for attendance, leave, projects, tasks and team knowledge, used by 60+ employees. It cut manual HR processing time by about 60%.",
+    link: "https://office-portal-ten.vercel.app/signin",
+    tags: ["React", "Redux Toolkit", "Node.js", "Express", "MongoDB", "Docker"],
+    features: [
+      "Secure sign-in with JWT, password reset and password change",
+      "Role-based access: admin, manager, team lead and employee each see and do different things",
+      "Daily punch-in and punch-out with a personal attendance sheet and a company-wide view",
+      "Admin and lead corrections to attendance, and import from the attendance machine",
+      "Leave management: leave balance, request, edit, cancel, and approval by admin, team lead or project lead",
+      "Leave summary and search, plus a company holiday calendar",
+      "Projects and sub-projects with create, update, delete and search, restricted by role",
+      "Task board (Kanban) with filters and a summary chart for each project",
+      "Planner: daily work contribution per person, shown as project charts",
+      "Knowledge sharing: video and blog posts with a rich-text editor, categories, file attachments and video streaming",
+      "Employee directory and profiles with photo upload and CV view",
+      "Runs in Docker behind Nginx, with generated API docs",
+    ],
+  },
+  {
+    title: "Portman — Postman Alternative",
+    category: "Internal",
+    desc: "Internal API documentation and testing tool, built with Node.js and React and adopted by 150+ engineers.",
+    link: "https://api-spec-wheat.vercel.app/",
+    tags: ["Node.js", "React", "Express", "Docker", "Google OAuth"],
+    features: [
+      "Swagger-style API docs generated from simple JSON files, one folder per project",
+      "Several projects in one tool, switched from the top bar",
+      "Sidebar of collapsible groups and sub-groups, with search that opens matching groups",
+      "Each endpoint shows its method, path, auth requirement, query, headers, body and example responses",
+      "Send real requests from the browser. A Node.js proxy removes CORS limits and keeps headers and payloads as they are",
+      "Convert in both directions between Postman collections and Swagger-style docs",
+      "Scaffold a new project, validate the docs, and sync Postman environments into the project manifest",
+      "Google sign-in limited to the company domain",
+      "Docker setup with hot reload in development",
+    ],
+  },
 ];
 
 export const education = {
