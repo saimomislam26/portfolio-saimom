@@ -16,7 +16,7 @@ export const stats = [
   { value: 5, suffix: "+", label: "Years of experience" },
   { value: 66, suffix: "M+", label: "Subscribers served" },
   { value: 3, suffix: "", label: "Companies" },
-  { value: 9, suffix: "", label: "Featured projects" },
+  { value: 10, suffix: "", label: "Featured projects" },
 ];
 
 export const skills: { title: string; items: string[] }[] = [
@@ -137,6 +137,25 @@ export const projects: Project[] = [
     desc: "Personal finance manager to track income and expenses.",
     link: "https://ayebya.vercel.app/login",
     tags: ["Next.js", "React", "TypeScript", "Material UI"],
+  },
+  {
+    title: "Crazy Hand Cricket",
+    category: "Personal",
+    desc: "The classic hand cricket game as a real-time multiplayer web app. Friends connect peer-to-peer over WebRTC, with WebSocket signaling through PeerJS to set up the room, so no custom game server is needed.",
+    link: "https://crazy-hand-cricket.vercel.app/",
+    tags: ["React", "Vite", "JavaScript", "WebSocket", "WebRTC", "PeerJS"],
+    features: [
+      "Real-time online matches: create a room and invite a friend with a 5-character code or link",
+      "Live spectator mode: the host streams the score, hands and commentary to anyone watching",
+      "Play against bots with three difficulty levels. Medium and hard bots learn your number habits",
+      "Basic and No Mercy modes, with wides, no-balls, free hits and a power play",
+      "Custom overs and wickets, a toss, and a Super Over to settle ties",
+      "Four-round tournament against bots with different playing styles",
+      "Daily challenge that is the same for every player, with streak tracking",
+      "Ball-by-ball commentary, emoji reactions, sound effects and a 10-second turn timer online",
+      "Player stats, match history, achievement badges and unlockable avatars",
+      "Shareable scorecard image generated on an HTML canvas",
+    ],
   },
   {
     title: "Office Portal",
